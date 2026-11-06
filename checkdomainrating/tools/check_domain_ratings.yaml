@@ -1,0 +1,45 @@
+identity:
+  name: check_domain_ratings
+  author: checkdomainrating
+  label:
+    en_US: Check domain ratings
+description:
+  human:
+    en_US: Look up the rating (0 to 100) for up to 100 domains or URLs at once.
+  llm: >-
+    Look up the CheckDomainRating.com rating for up to 100 domains. The rating is a 0 to 100
+    logarithmic score based on the number and authority of unique linking domains. Higher means
+    more sites link to it. Input is a list of domains or URLs separated by commas, spaces or new lines.
+    Returns each input with its cleaned domain and rating. A null rating means the input was not a
+    domain or the domain is not rated.
+parameters:
+  - name: domains
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Domains
+    human_description:
+      en_US: Domains or URLs, split by commas, spaces or new lines. At most 100.
+    llm_description: Domains or URLs to rate, split by commas, spaces or new lines. At most 100.
+output_schema:
+  type: object
+  properties:
+    month:
+      type: string
+    count:
+      type: integer
+    ratings:
+      type: array
+      items:
+        type: object
+        properties:
+          input:
+            type: string
+          domain:
+            type: string
+          rating:
+            type: integer
+extra:
+  python:
+    source: tools/check_domain_ratings.py

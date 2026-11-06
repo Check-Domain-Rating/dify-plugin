@@ -1,0 +1,15 @@
+identity:
+  name: list_data_downloads
+  author: checkdomainrating
+  label:
+    en_US: List data downloads
+description:
+  human:
+    en_US: List the monthly data files (Parquet) your data licence can download, each with a short-lived link.
+  llm: >-
+    List the monthly CheckDomainRating.com data files this API key can download, with a signed URL
+    for each. Only works for keys with an active data licence. Takes no input.
+parameters: []
+extra:
+  python:
+    source: tools/list_data_downloads.py

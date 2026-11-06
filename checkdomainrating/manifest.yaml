@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: checkdomainrating
+name: checkdomainrating
+label:
+  en_US: CheckDomainRating.com
+description:
+  en_US: Look up a 0 to 100 rating for up to 100 domains at once, so your app can tell well-linked sites from unknown ones.
+icon: icon.svg
+repo: https://github.com/Check-Domain-Rating/dify-plugin
+contact: hello@checkdomainrating.com
+privacy: PRIVACY.md
+created_at: 2026-11-06T00:00:00Z
+tags:
+  - search
+  - utilities
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/checkdomainrating.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+network:
+  domains:
+    - checkdomainrating.com
